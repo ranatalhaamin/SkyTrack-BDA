@@ -1,9 +1,7 @@
-pyspark
+streamlit
 pandas
 numpy
-scikit-learn
-matplotlib
 plotly
-streamlit>=1.40
-pyarrow
+scikit-learn==1.10.0
 joblib
+pyarrow

@@ -348,7 +348,7 @@ elif page == "Time Patterns":
         fig = go.Figure(go.Heatmap(z=h.values, x=h.columns, y=h.index,
                                    colorscale=[[0, "#FFF7D6"], [0.5, "#F2994A"], [1, "#9B1C1C"]],
                                    colorbar=dict(title="%", thickness=12),
-                                   hovertemplate="%{y} %{x}:00 â†’ %{z:.1f}%<extra></extra>"))
+                                   hovertemplate="%{y} %{x}:00 → %{z:.1f}%<extra></extra>"))
         fig.update_yaxes(autorange="reversed", showgrid=False)
         fig.update_xaxes(title="Scheduled departure hour", dtick=1)
         show(style(fig, 340))
@@ -412,7 +412,7 @@ elif page == "Prediction":
                     st.markdown(f'<span class="st-badge" style="background:{bg};color:{color}">{level} risk</span>',
                                 unsafe_allow_html=True)
                     st.markdown(f"**{(p - base) * 100:+.1f} points** vs the average flight ({base * 100:.1f}%)")
-                    st.caption(f"{airline_label(airline)} Â· {origin} to {dest} Â· {day} {hour:02d}:00")
+                    st.caption(f"{airline_label(airline)} · {origin} to {dest} · {day} {hour:02d}:00")
             else:
                 st.markdown('<div class="st-callout info">Set the flight details on the left and press '
                             '<b>Predict delay risk</b>.</div>', unsafe_allow_html=True)
@@ -487,7 +487,7 @@ elif page == "Pipeline":
         for i, (t, d) in enumerate(steps):
             html += f'<div class="st-step"><b>{t}</b><span>{d}</span></div>'
             if i < len(steps) - 1:
-                html += '<div class="st-arrow">â€º</div>'
+                html += '<div class="st-arrow">›</div>'
         st.markdown(html + '</div>', unsafe_allow_html=True)
     left, right = st.columns(2)
     with left:
