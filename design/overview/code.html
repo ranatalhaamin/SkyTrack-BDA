@@ -1,0 +1,551 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — SkyTrack US Flight Delay Analytics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-primary': '#0B2545',
+        'sky-accent': '#2F80ED',
+        'delay-orange': '#F2994A',
+        'cancel-red': '#EB5757',
+        'ontime-green': '#27AE60',
+        'light-primary': '#0B2545',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBF1FF',
+        'light-on-primary-container': '#0B2545',
+        'light-secondary': '#005CBA',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ECF0FF',
+        'light-on-secondary-container': '#002F65',
+        'light-tertiary': '#904D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE3',
+        'light-on-tertiary-container': '#4D2600',
+        'light-error': '#B02C31',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEB',
+        'light-on-error-container': '#8E101C',
+        'light-ontime': '#006D37',
+        'light-on-ontime': '#FFFFFF',
+        'light-ontime-container': '#E6F7ED',
+        'light-on-ontime-container': '#00391A',
+        'light-background': '#F6F8FB',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F6F8FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-on-surface': '#0B1C30',
+        'light-on-surface-variant': '#505F76',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'dark-primary': '#B1C7F0',
+        'dark-on-primary': '#0B2545',
+        'dark-primary-container': '#193151',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#7CABFF',
+        'dark-on-secondary': '#002F65',
+        'dark-secondary-container': '#00458E',
+        'dark-on-secondary-container': '#ECF0FF',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#4D2600',
+        'dark-on-tertiary-container': '#FFDCC3',
+        'dark-error': '#FFB3AF',
+        'dark-on-error': '#68000E',
+        'dark-error-container': '#8E101C',
+        'dark-on-error-container': '#FFDAD7',
+        'dark-ontime': '#61DE8A',
+        'dark-on-ontime': '#00391A',
+        'dark-ontime-container': '#005228',
+        'dark-on-ontime-container': '#C3FFCE',
+        'dark-background': '#031427',
+        'dark-on-background': '#E6EEF8',
+        'dark-surface': '#031427',
+        'dark-surface-container-lowest': '#0B1C30',
+        'dark-surface-container-low': '#102034',
+        'dark-surface-container': '#1B2B3F',
+        'dark-surface-container-high': '#26364A',
+        'dark-on-surface': '#E6EEF8',
+        'dark-on-surface-variant': '#9CACC5',
+        'dark-outline': '#8E9098',
+        'dark-outline-variant': '#213145',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile/Tablet Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-navy-primary/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Fixed Left Sidebar (240px) -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 w-[240px] shrink-0 min-h-[1024px] bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-r border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between p-gutter-md -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- SkyTrack Logo -->
+        <div class="flex items-center justify-between px-gutter-sm pt-gutter-xs">
+          <a href="../overview/Overview.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-accent rounded">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+              <rect width="28" height="28" rx="7" class="fill-navy-primary dark:fill-light-secondary dark:fill-dark-secondary"></rect>
+              <path d="M6 19.5H22" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 2.5" opacity="0.65"></path>
+              <path d="M7.5 14.5L20.5 8.5L16.5 17L13.5 14.5L7.5 14.5Z" fill="#FFFFFF"></path>
+            </svg>
+            <span class="font-headline text-title-md text-light-primary dark:text-dark-on-surface tracking-tight" data-design-text-token="title-md">SkyTrack</span>
+          </a>
+          <button id="close-sidebar" type="button" class="lg:hidden p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface dark:hover:bg-dark-surface-container-low" aria-label="Close navigation">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Primary" class="flex flex-col gap-1">
+          <a href="../overview/Overview.html" aria-current="page" class="relative flex items-center gap-3 px-gutter-md py-2 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r bg-sky-accent" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[18px] text-sky-accent" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../airlines/Airlines.html" class="flex items-center gap-3 px-gutter-md py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">airlines</span>
+            <span data-design-text-token="label-lg">Airlines</span>
+          </a>
+          <a href="../airports/Airports.html" class="flex items-center gap-3 px-gutter-md py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">connecting_airports</span>
+            <span data-design-text-token="label-lg">Airports</span>
+          </a>
+          <a href="../routes/Routes.html" class="flex items-center gap-3 px-gutter-md py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span>
+            <span data-design-text-token="label-lg">Routes</span>
+          </a>
+          <a href="../delay-causes/DelayCauses.html" class="flex items-center gap-3 px-gutter-md py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-lg">Delay Causes</span>
+          </a>
+          <a href="../time-patterns/TimePatterns.html" class="flex items-center gap-3 px-gutter-md py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_clock</span>
+            <span data-design-text-token="label-lg">Time Patterns</span>
+          </a>
+          <a href="../prediction/Prediction.html" class="flex items-center gap-3 px-gutter-md py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg">Prediction</span>
+          </a>
+          <a href="../performance/Performance.html" class="flex items-center gap-3 px-gutter-md py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">speed</span>
+            <span data-design-text-token="label-lg">Performance</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="px-gutter-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="label-sm">
+          Data: US BTS On-Time Performance, Jan to Sep 2026
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="open-sidebar" type="button" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface-container-low" aria-label="Open navigation">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <div class="min-w-0">
+            <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Overview</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">National on-time performance across 5.3 million US domestic flights</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <label class="flex items-center gap-gutter-xs">
+            <span class="sr-only">Month range filter</span>
+            <select id="month-filter" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-lg px-3 py-1.5 focus:border-sky-accent focus:ring-2 focus:ring-sky-accent/20">
+              <option value="all">Jan to Sep 2026</option>
+              <option value="q1">Jan to Mar 2026 (Q1)</option>
+              <option value="q2">Apr to Jun 2026 (Q2)</option>
+              <option value="q3">Jul to Sep 2026 (Q3)</option>
+            </select>
+          </label>
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main 12-Column Grid -->
+      <main class="flex-1 p-gutter-lg max-w-[1440px] w-full mx-auto">
+        <div class="grid grid-cols-12 gap-gutter-lg">
+
+          <!-- Five KPI Cards -->
+          <section aria-label="Key performance indicators" class="col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+            <!-- KPI 1: Total flights -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Total flights</span>
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">flight_takeoff</span>
+                </span>
+              </div>
+              <div>
+                <p class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">5,298,998</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1" data-design-text-token="body-sm">Scheduled US domestic ops</p>
+              </div>
+            </article>
+
+            <!-- KPI 2: Delay rate -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Delay rate</span>
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-tertiary dark:text-dark-tertiary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                </span>
+              </div>
+              <div>
+                <p class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">23.48%</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1" data-design-text-token="body-sm">Arrival delay 15+ min, completed</p>
+              </div>
+            </article>
+
+            <!-- KPI 3: On-time rate -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">On-time rate</span>
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-ontime-container dark:bg-dark-ontime-container text-light-ontime dark:text-dark-ontime">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                </span>
+              </div>
+              <div>
+                <p class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">76.52%</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1" data-design-text-token="body-sm">Completed within 14 min</p>
+              </div>
+            </article>
+
+            <!-- KPI 4: Cancellation rate -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Cancellation rate</span>
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-error-container dark:bg-dark-error-container text-light-error dark:text-dark-error">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cancel</span>
+                </span>
+              </div>
+              <div>
+                <p class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">2.05%</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1" data-design-text-token="body-sm">108,789 cancelled flights</p>
+              </div>
+            </article>
+
+            <!-- KPI 5: Average arrival delay -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Average arrival delay</span>
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-sky-accent">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">av_timer</span>
+                </span>
+              </div>
+              <div>
+                <p class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">9.22 min</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1" data-design-text-token="body-sm">Mean across completed flights</p>
+              </div>
+            </article>
+          </section>
+
+          <!-- Wide Line Chart: Monthly delay rate (%) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-12 lg:col-span-8 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between">
+            <header class="flex flex-wrap items-start justify-between gap-gutter-sm mb-gutter-md">
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Monthly delay rate (%)</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Share of completed flights arriving 15+ minutes late, Jan to Sep 2026</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">
+                Peak: Jul (28.3%)
+              </span>
+            </header>
+
+            <div class="relative w-full">
+              <svg id="monthly-chart" viewBox="0 0 740 280" class="w-full h-auto overflow-visible" role="img" aria-label="Monthly delay rate line chart from January to September 2026">
+                <!-- Minimal horizontal gridlines -->
+                <g class="stroke-light-outline-variant dark:stroke-dark-outline-variant" stroke-width="1" stroke-dasharray="3 3">
+                  <line x1="48" y1="220" x2="716" y2="220"></line>
+                  <line x1="48" y1="170" x2="716" y2="170"></line>
+                  <line x1="48" y1="120" x2="716" y2="120"></line>
+                  <line x1="48" y1="70" x2="716" y2="70"></line>
+                  <line x1="48" y1="20" x2="716" y2="20"></line>
+                </g>
+                <!-- Y-axis labels -->
+                <g class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-label text-[11px] tabular-nums" text-anchor="end">
+                  <text x="40" y="224">15%</text>
+                  <text x="40" y="174">20%</text>
+                  <text x="40" y="124">25%</text>
+                  <text x="40" y="74">30%</text>
+                  <text x="40" y="24">35%</text>
+                </g>
+                <!-- Highlight band for July -->
+                <rect x="525" y="20" width="46" height="200" rx="6" class="fill-light-tertiary dark:fill-dark-tertiary/10"></rect>
+                <!-- Area under curve -->
+                <path d="M 68 162 C 107 166, 107 172, 146 172 C 185 172, 185 127, 224 127 C 263 127, 263 168, 302 168 C 341 168, 341 156, 380 156 C 419 156, 419 113, 458 113 C 497 113, 497 87, 548 87 C 587 87, 587 102, 626 102 C 665 102, 665 141, 704 141 L 704 220 L 68 220 Z" fill="url(#skyArea)" opacity="0.22"></path>
+                <defs>
+                  <linearGradient id="skyArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2F80ED"></stop>
+                    <stop offset="100%" stop-color="#2F80ED" stop-opacity="0"></stop>
+                  </linearGradient>
+                </defs>
+                <!-- Smooth Line -->
+                <path d="M 68 162 C 107 166, 107 172, 146 172 C 185 172, 185 127, 224 127 C 263 127, 263 168, 302 168 C 341 168, 341 156, 380 156 C 419 156, 419 113, 458 113 C 497 113, 497 87, 548 87 C 587 87, 587 102, 626 102 C 665 102, 665 141, 704 141" fill="none" stroke="#2F80ED" stroke-width="2.75" stroke-linecap="round"></path>
+
+                <!-- Data points & direct labels -->
+                <g class="chart-points">
+                  <!-- Jan 20.8 -->
+                  <circle cx="68" cy="162" r="4.5" fill="#2F80ED" stroke="#FFFFFF" stroke-width="2" class="cursor-pointer" data-month="Jan" data-val="20.8%"></circle>
+                  <text x="68" y="150" text-anchor="middle" class="fill-light-on-surface dark:fill-dark-on-surface font-label text-[11px] tabular-nums">20.8%</text>
+                  <text x="68" y="242" text-anchor="middle" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-label text-[12px]">Jan</text>
+
+                  <!-- Feb 19.8 -->
+                  <circle cx="146" cy="172" r="4.5" fill="#2F80ED" stroke="#FFFFFF" stroke-width="2" class="cursor-pointer" data-month="Feb" data-val="19.8%"></circle>
+                  <text x="146" y="160" text-anchor="middle" class="fill-light-on-surface dark:fill-dark-on-surface font-label text-[11px] tabular-nums">19.8%</text>
+                  <text x="146" y="242" text-anchor="middle" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-label text-[12px]">Feb</text>
+
+                  <!-- Mar 24.3 -->
+                  <circle cx="224" cy="127" r="4.5" fill="#2F80ED" stroke="#FFFFFF" stroke-width="2" class="cursor-pointer" data-month="Mar" data-val="24.3%"></circle>
+                  <text x="224" y="115" text-anchor="middle" class="fill-light-on-surface dark:fill-dark-on-surface font-label text-[11px] tabular-nums">24.3%</text>
+                  <text x="224" y="242" text-anchor="middle" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-label text-[12px]">Mar</text>
+
+                  <!-- Apr 20.2 -->
+                  <circle cx="302" cy="168" r="4.5" fill="#2F80ED" stroke="#FFFFFF" stroke-width="2" class="cursor-pointer" data-month="Apr" data-val="20.2%"></circle>
+                  <text x="302" y="156" text-anchor="middle" class="fill-light-on-surface dark:fill-dark-on-surface font-label text-[11px] tabular-nums">20.2%</text>
+                  <text x="302" y="242" text-anchor="middle" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-label text-[12px]">Apr</text>
+
+                  <!-- May 21.4 -->
+                  <circle cx="380" cy="156" r="4.5" fill="#2F80ED" stroke="#FFFFFF" stroke-width="2" class="cursor-pointer" data-month="May" data-val="21.4%"></circle>
+                  <text x="380" y="144" text-anchor="middle" class="fill-light-on-surface dark:fill-dark-on-surface font-label text-[11px] tabular-nums">21.4%</text>
+                  <text x="380" y="242" text-anchor="middle" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-label text-[12px]">May</text>
+
+                  <!-- Jun 25.7 -->
+                  <circle cx="458" cy="113" r="4.5" fill="#2F80ED" stroke="#FFFFFF" stroke-width="2" class="cursor-pointer" data-month="Jun" data-val="25.7%"></circle>
+                  <text x="458" y="101" text-anchor="middle" class="fill-light-on-surface dark:fill-dark-on-surface font-label text-[11px] tabular-nums">25.7%</text>
+                  <text x="458" y="242" text-anchor="middle" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-label text-[12px]">Jun</text>
+
+                  <!-- Jul 28.3 (Peak) -->
+                  <circle cx="548" cy="87" r="6" fill="#F2994A" stroke="#FFFFFF" stroke-width="2.5" class="cursor-pointer" data-month="Jul" data-val="28.3% (Peak)"></circle>
+                  <text x="548" y="72" text-anchor="middle" class="fill-light-tertiary dark:fill-dark-tertiary font-label text-[12px] font-semibold tabular-nums">28.3%</text>
+                  <text x="548" y="242" text-anchor="middle" class="fill-light-tertiary dark:fill-dark-tertiary font-label text-[12px] font-semibold">Jul</text>
+
+                  <!-- Aug 26.8 -->
+                  <circle cx="626" cy="102" r="4.5" fill="#2F80ED" stroke="#FFFFFF" stroke-width="2" class="cursor-pointer" data-month="Aug" data-val="26.8%"></circle>
+                  <text x="626" y="90" text-anchor="middle" class="fill-light-on-surface dark:fill-dark-on-surface font-label text-[11px] tabular-nums">26.8%</text>
+                  <text x="626" y="242" text-anchor="middle" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-label text-[12px]">Aug</text>
+
+                  <!-- Sep 22.9 -->
+                  <circle cx="704" cy="141" r="4.5" fill="#2F80ED" stroke="#FFFFFF" stroke-width="2" class="cursor-pointer" data-month="Sep" data-val="22.9%"></circle>
+                  <text x="704" y="129" text-anchor="middle" class="fill-light-on-surface dark:fill-dark-on-surface font-label text-[11px] tabular-nums">22.9%</text>
+                  <text x="704" y="242" text-anchor="middle" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-label text-[12px]">Sep</text>
+                </g>
+              </svg>
+              <div id="monthly-tooltip" class="hidden pointer-events-none absolute z-10 px-2.5 py-1.5 rounded bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-sm shadow-sm tabular-nums"></div>
+            </div>
+          </article>
+
+          <!-- Right Column: Donut Chart + Insight Card -->
+          <div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter-lg">
+            <!-- Donut Chart: Flight status -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm">
+              <header class="mb-gutter-md">
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Flight status</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Outcome breakdown of all scheduled operations</p>
+              </header>
+
+              <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-gutter-md">
+                <div class="relative w-[176px] h-[176px] shrink-0">
+                  <svg viewBox="0 0 180 180" class="w-full h-full -rotate-90" role="img" aria-label="Flight status donut chart">
+                    <!-- Circumference = 2 * pi * 68 = 427.26 -->
+                    <circle cx="90" cy="90" r="68" fill="none" stroke-width="20" class="stroke-light-outline-variant/40 dark:stroke-dark-outline-variant/40"></circle>
+                    <!-- On-time 74.7% -> 319.16 -->
+                    <circle cx="90" cy="90" r="68" fill="none" stroke="#27AE60" stroke-width="20" stroke-dasharray="319.16 427.26" stroke-dashoffset="0"></circle>
+                    <!-- Delayed 22.9% -> 97.84 -->
+                    <circle cx="90" cy="90" r="68" fill="none" stroke="#F2994A" stroke-width="20" stroke-dasharray="97.84 427.26" stroke-dashoffset="-319.16"></circle>
+                    <!-- Cancelled 2.1% -> 8.97 -->
+                    <circle cx="90" cy="90" r="68" fill="none" stroke="#EB5757" stroke-width="20" stroke-dasharray="8.97 427.26" stroke-dashoffset="-417.00"></circle>
+                    <!-- Diverted 0.3% -> 1.28 -->
+                    <circle cx="90" cy="90" r="68" fill="none" stroke="#2F80ED" stroke-width="20" stroke-dasharray="1.28 427.26" stroke-dashoffset="-425.97"></circle>
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-md">5.30M</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Total flights</span>
+                  </div>
+                </div>
+
+                <ul class="flex-1 w-full space-y-2.5">
+                  <li class="flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                      <span class="w-2.5 h-2.5 rounded-full bg-ontime-green shrink-0"></span>
+                      <span data-design-text-token="body-sm">On-time</span>
+                    </span>
+                    <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-lg">74.7%</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                      <span class="w-2.5 h-2.5 rounded-full bg-delay-orange shrink-0"></span>
+                      <span data-design-text-token="body-sm">Delayed</span>
+                    </span>
+                    <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-lg">22.9%</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                      <span class="w-2.5 h-2.5 rounded-full bg-cancel-red shrink-0"></span>
+                      <span data-design-text-token="body-sm">Cancelled</span>
+                    </span>
+                    <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-lg">2.1%</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                      <span class="w-2.5 h-2.5 rounded-full bg-sky-accent shrink-0"></span>
+                      <span data-design-text-token="body-sm">Diverted</span>
+                    </span>
+                    <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-lg">0.3%</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Insight Card -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm">
+              <header class="flex items-center gap-2 mb-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-sky-accent" aria-hidden="true">lightbulb</span>
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Key findings</h2>
+              </header>
+              <ul class="space-y-gutter-sm">
+                <li class="flex items-center gap-2.5 p-gutter-sm rounded bg-light-surface dark:bg-dark-surface-container-low">
+                  <span class="w-2 h-2 rounded-full bg-delay-orange shrink-0"></span>
+                  <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-sm">July is the worst month, with a 28% delay rate</p>
+                </li>
+                <li class="flex items-center gap-2.5 p-gutter-sm rounded bg-light-surface dark:bg-dark-surface-container-low">
+                  <span class="w-2 h-2 rounded-full bg-sky-accent shrink-0"></span>
+                  <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-sm">Late aircraft causes 40% of delay minutes</p>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      try {
+        if (localStorage.getItem('skytrack-theme') === 'dark') {
+          root.classList.add('dark');
+          themeIcon.textContent = 'light_mode';
+        }
+      } catch (e) {}
+
+      themeToggle.addEventListener('click', function () {
+        const isDark = root.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        try { localStorage.setItem('skytrack-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar');
+      const closeBtn = document.getElementById('close-sidebar');
+      function toggleSidebar(show) {
+        sidebar.classList.toggle('-translate-x-full', !show);
+        backdrop.classList.toggle('hidden', !show);
+      }
+      if (openBtn) openBtn.addEventListener('click', () => toggleSidebar(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => toggleSidebar(false));
+      if (backdrop) backdrop.addEventListener('click', () => toggleSidebar(false));
+
+      // Tooltip for monthly line chart
+      const tooltip = document.getElementById('monthly-tooltip');
+      const points = document.querySelectorAll('#monthly-chart circle[data-month]');
+      points.forEach((pt) => {
+        pt.addEventListener('mouseenter', (e) => {
+          const rect = pt.closest('div').getBoundingClientRect();
+          const ptRect = pt.getBoundingClientRect();
+          tooltip.textContent = `${pt.dataset.month} 2026: ${pt.dataset.val}`;
+          tooltip.style.left = `${ptRect.left - rect.left - 32}px`;
+          tooltip.style.top = `${ptRect.top - rect.top - 36}px`;
+          tooltip.classList.remove('hidden');
+        });
+        pt.addEventListener('mouseleave', () => tooltip.classList.add('hidden'));
+      });
+    })();
+  </script>
+
+
+</body></html>

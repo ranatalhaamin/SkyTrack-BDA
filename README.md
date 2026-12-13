@@ -17,3 +17,9 @@ https://www.transtats.bts.gov/
 6. Machine learning (delay classification)
 7. Performance evaluation (Pandas vs Spark)
 8. Dashboard (Streamlit)
+
+## Run the dashboard
+1. pip install -r requirements.txt
+2. streamlit run dashboard/app.py (from the repository root)
+
+Design: Stitch design system files are in the design folder.
