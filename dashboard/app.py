@@ -1,4 +1,4 @@
-"""SkyTrack: US flight delay analytics dashboard (Streamlit).
+﻿"""SkyTrack: US flight delay analytics dashboard (Streamlit).
 Design: SkyTrack design system (navy #0B2545, sky blue #2F80ED, Inter, 12px cards)."""
 import streamlit as st
 import pandas as pd
@@ -25,7 +25,7 @@ AIRLINES = {"AA": "American", "AS": "Alaska", "B6": "JetBlue", "DL": "Delta",
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
-st.set_page_config(page_title="SkyTrack", page_icon="✈️", layout="wide")
+st.set_page_config(page_title="SkyTrack", page_icon="âœˆï¸", layout="wide")
 
 CSS = f"""
 <style>
@@ -111,14 +111,14 @@ def show(fig):
     try:
         st.plotly_chart(fig, width="stretch")
     except TypeError:
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
 
 
 def table(df, **kw):
     try:
         st.dataframe(df, width="stretch", hide_index=True, **kw)
     except TypeError:
-        st.dataframe(df, use_container_width=True, hide_index=True, **kw)
+        st.dataframe(df, width='stretch', hide_index=True, **kw)
 
 
 def style(fig, h=320):
@@ -348,7 +348,7 @@ elif page == "Time Patterns":
         fig = go.Figure(go.Heatmap(z=h.values, x=h.columns, y=h.index,
                                    colorscale=[[0, "#FFF7D6"], [0.5, "#F2994A"], [1, "#9B1C1C"]],
                                    colorbar=dict(title="%", thickness=12),
-                                   hovertemplate="%{y} %{x}:00 → %{z:.1f}%<extra></extra>"))
+                                   hovertemplate="%{y} %{x}:00 â†’ %{z:.1f}%<extra></extra>"))
         fig.update_yaxes(autorange="reversed", showgrid=False)
         fig.update_xaxes(title="Scheduled departure hour", dtick=1)
         show(style(fig, 340))
@@ -388,7 +388,7 @@ elif page == "Prediction":
             try:
                 go_btn = st.button("Predict delay risk", type="primary", width="stretch")
             except TypeError:
-                go_btn = st.button("Predict delay risk", type="primary", use_container_width=True)
+                go_btn = st.button("Predict delay risk", type="primary", width='stretch')
     with right:
         with st.container(border=True):
             card_head("Estimated delay risk", "Chance of arriving 15 or more minutes late")
@@ -412,7 +412,7 @@ elif page == "Prediction":
                     st.markdown(f'<span class="st-badge" style="background:{bg};color:{color}">{level} risk</span>',
                                 unsafe_allow_html=True)
                     st.markdown(f"**{(p - base) * 100:+.1f} points** vs the average flight ({base * 100:.1f}%)")
-                    st.caption(f"{airline_label(airline)} · {origin} to {dest} · {day} {hour:02d}:00")
+                    st.caption(f"{airline_label(airline)} Â· {origin} to {dest} Â· {day} {hour:02d}:00")
             else:
                 st.markdown('<div class="st-callout info">Set the flight details on the left and press '
                             '<b>Predict delay risk</b>.</div>', unsafe_allow_html=True)
@@ -461,7 +461,7 @@ elif page == "Performance":
         try:
             st.dataframe(sty, width="stretch", hide_index=True)
         except TypeError:
-            st.dataframe(sty, use_container_width=True, hide_index=True)
+            st.dataframe(sty, width='stretch', hide_index=True)
         dm = load("dashboard_model_metrics")
         st.caption("Dashboard model (scikit-learn): " + "; ".join(f"{r.metric} {r.value:.3f}" for r in dm.itertuples()))
     st.markdown('<div class="st-callout info"><b>Execution environment note.</b> Spark ran in local mode on a '
@@ -487,7 +487,7 @@ elif page == "Pipeline":
         for i, (t, d) in enumerate(steps):
             html += f'<div class="st-step"><b>{t}</b><span>{d}</span></div>'
             if i < len(steps) - 1:
-                html += '<div class="st-arrow">›</div>'
+                html += '<div class="st-arrow">â€º</div>'
         st.markdown(html + '</div>', unsafe_allow_html=True)
     left, right = st.columns(2)
     with left:
@@ -520,3 +520,4 @@ elif page == "Pipeline":
             st.markdown("1. Open the Colab notebook in `notebooks/` and run the cells in order.\n"
                         "2. Copy the generated CSVs into `data/aggregates/` and the model into `models/`.\n"
                         "3. Run `streamlit run dashboard/app.py` from the repository root.")
+
