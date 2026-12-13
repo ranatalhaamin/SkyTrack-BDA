@@ -198,6 +198,7 @@ if page == "Overview":
         with st.container(border=True):
             card_head("Monthly delay rate (%)", "Share of completed flights arriving 15+ minutes late")
             fig = go.Figure(go.Scatter(x=m["month_name"], y=m["delay_rate"], mode="lines+markers",
+                                       name="Delay rate", showlegend=False,
                                        line=dict(color=SKY, width=3, shape="spline"),
                                        marker=dict(size=7, color=SKY), fill="tozeroy",
                                        fillcolor="rgba(47,128,237,0.08)",
@@ -375,16 +376,21 @@ elif page == "Prediction":
     with left:
         with st.container(border=True):
             card_head("Flight parameters", "Enter the scheduled flight details")
-            airline = st.selectbox("Airline", sorted(air.index), format_func=airline_label)
+            airlines_sorted = sorted(air.index)
+            airline = st.selectbox("Airline", airlines_sorted, format_func=airline_label,
+                                   index=airlines_sorted.index("UA") if "UA" in airlines_sorted else 0)
             o1, o2 = st.columns(2)
-            origin = o1.selectbox("Origin", sorted(org.index))
-            dest = o2.selectbox("Destination", sorted(dst.index))
+            origins_sorted, dests_sorted = sorted(org.index), sorted(dst.index)
+            origin = o1.selectbox("Origin", origins_sorted,
+                                  index=origins_sorted.index("JFK") if "JFK" in origins_sorted else 0)
+            dest = o2.selectbox("Destination", dests_sorted,
+                                index=dests_sorted.index("LAX") if "LAX" in dests_sorted else 0)
             d1, d2 = st.columns(2)
             day = d1.selectbox("Day of week", DAYS)
             hour = d2.number_input("Departure hour (0-23)", 0, 23, 18)
             e1, e2 = st.columns(2)
-            distance = e1.number_input("Distance (miles)", 30, 5000, 800)
-            duration = e2.number_input("Duration (min)", 20, 700, 150)
+            distance = e1.number_input("Distance (miles)", 30, 5000, 2475)
+            duration = e2.number_input("Duration (min)", 20, 700, 360)
             try:
                 go_btn = st.button("Predict delay risk", type="primary", width="stretch")
             except TypeError:
@@ -449,14 +455,19 @@ elif page == "Performance":
             card_head("Benchmark results")
             t = b[["records", "pandas_sec", "spark_sec", "speedup", "results_match"]].copy()
             t.columns = ["Records", "Pandas (s)", "Spark (s)", "Speedup", "Results match"]
-            table(t, column_config={"Records": st.column_config.NumberColumn(format="%d")})
+            t["Records"] = t["Records"].map(lambda v: f"{int(v):,}")
+            table(t)
     with st.container(border=True):
         card_head("Model comparison (test months Aug to Sep)", "Spark MLlib, time-based split; best model highlighted")
         mr = load("model_results")
         mr = mr[mr["split"] == "test"].drop(columns=["split"]).copy()
-        mr.columns = [c.replace("_", " ").title() for c in mr.columns]
-        best = mr["Roc Auc"].idxmax() if "Roc Auc" in mr else None
-        sty = mr.style.format({c: "{:.3f}" for c in mr.columns if c not in ("Model", "Train Seconds")}) \
+        NAMES = {"model": "Model", "accuracy": "Accuracy", "precision": "Precision", "recall": "Recall", "f1": "F1",
+                 "roc_auc": "ROC-AUC", "pr_auc": "PR-AUC", "train_seconds": "Train time (s)"}
+        mr.columns = [NAMES.get(c, c) for c in mr.columns]
+        best = mr["ROC-AUC"].idxmax() if "ROC-AUC" in mr else None
+        fmt = {c: "{:.3f}" for c in mr.columns if c not in ("Model", "Train time (s)")}
+        fmt["Train time (s)"] = "{:.1f}"
+        sty = mr.style.format(fmt) \
                       .apply(lambda r: ["background-color:#E6F7ED" if r.name == best else "" for _ in r], axis=1)
         try:
             st.dataframe(sty, width="stretch", hide_index=True)
