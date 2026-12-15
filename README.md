@@ -38,3 +38,8 @@ Analyses 5,298,998 US domestic flights (BTS On-Time Performance, January to Sept
 The Colab notebook needs requirements-colab.txt and the raw BTS CSV files, which are not stored in this repository because of their size (see the Drive link above).
 
 Data source: US Bureau of Transportation Statistics, https://www.transtats.bts.gov
+
+## Pipeline notes
+The MapReduce job was run twice: on local files, and on a single-node HDFS (NameNode + DataNode, replication 1) inside Colab. Both runs match the Spark results for all 13 airlines.
+
+Reproduce the full pipeline: open notebooks/SkyTrack_full_pipeline.ipynb in Google Colab, put the BTS CSVs in SkyTrack/raw on Drive, and run the cells in order. The notebook contains the complete code for every step in the report.
